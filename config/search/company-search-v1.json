@@ -1,0 +1,212 @@
+{
+  "settings": {
+    "index": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0,
+      "refresh_interval": "1s"
+    },
+    "analysis": {
+      "normalizer": {
+        "exact_fold": {
+          "type": "custom",
+          "filter": ["lowercase", "asciifolding"]
+        }
+      },
+      "filter": {
+        "company_edge_ngrams": {
+          "type": "edge_ngram",
+          "min_gram": 2,
+          "max_gram": 20
+        },
+        "company_trigrams": {
+          "type": "ngram",
+          "min_gram": 3,
+          "max_gram": 3
+        }
+      },
+      "analyzer": {
+        "company_name": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "asciifolding"]
+        },
+        "company_name_native": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase"]
+        },
+        "company_name_prefix": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "asciifolding", "company_edge_ngrams"]
+        },
+        "company_name_trigram": {
+          "type": "custom",
+          "tokenizer": "keyword",
+          "filter": ["lowercase", "asciifolding", "company_trigrams"]
+        },
+        "domain_search": {
+          "type": "custom",
+          "tokenizer": "uax_url_email",
+          "filter": ["lowercase"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "company_id": {"type": "keyword"},
+      "entity_version": {"type": "long"},
+      "projection_version": {"type": "keyword"},
+      "preferred_name": {
+        "type": "text",
+        "analyzer": "company_name_native",
+        "fields": {
+          "exact": {"type": "keyword", "normalizer": "exact_fold"},
+          "search": {"type": "text", "analyzer": "company_name"},
+          "prefix": {"type": "text", "analyzer": "company_name_prefix", "search_analyzer": "company_name"},
+          "trigram": {"type": "text", "analyzer": "company_name_trigram", "search_analyzer": "company_name_trigram"},
+          "native": {"type": "text", "analyzer": "company_name_native"},
+          "transliteration": {"type": "text", "analyzer": "company_name"}
+        }
+      },
+      "preferred_name_normalized": {
+        "type": "keyword",
+        "normalizer": "exact_fold",
+        "fields": {
+          "search": {"type": "text", "analyzer": "company_name"},
+          "prefix": {"type": "text", "analyzer": "company_name_prefix", "search_analyzer": "company_name"},
+          "trigram": {"type": "text", "analyzer": "company_name_trigram", "search_analyzer": "company_name_trigram"}
+        }
+      },
+      "names": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "text",
+            "analyzer": "company_name_native",
+            "fields": {
+              "exact": {"type": "keyword", "normalizer": "exact_fold"},
+              "search": {"type": "text", "analyzer": "company_name"},
+              "prefix": {"type": "text", "analyzer": "company_name_prefix", "search_analyzer": "company_name"},
+              "trigram": {"type": "text", "analyzer": "company_name_trigram", "search_analyzer": "company_name_trigram"},
+              "native": {"type": "text", "analyzer": "company_name_native"}
+            }
+          },
+          "normalized": {"type": "keyword", "normalizer": "exact_fold"},
+          "compact": {"type": "keyword", "normalizer": "exact_fold"},
+          "token_sorted": {"type": "text", "analyzer": "company_name"},
+          "type": {"type": "keyword"},
+          "language": {"type": "keyword"},
+          "script": {"type": "keyword"},
+          "transliteration_method": {"type": "keyword"},
+          "preferred": {"type": "boolean"}
+        }
+      },
+      "aliases_flat": {
+        "type": "text",
+        "analyzer": "company_name",
+        "fields": {
+          "exact": {"type": "keyword", "normalizer": "exact_fold"},
+          "prefix": {"type": "text", "analyzer": "company_name_prefix", "search_analyzer": "company_name"},
+          "trigram": {"type": "text", "analyzer": "company_name_trigram", "search_analyzer": "company_name_trigram"},
+          "native": {"type": "text", "analyzer": "company_name_native"},
+          "transliteration": {"type": "text", "analyzer": "company_name"}
+        }
+      },
+      "native_names": {
+        "type": "text",
+        "analyzer": "company_name_native",
+        "fields": {"exact": {"type": "keyword"}}
+      },
+      "transliterated_names": {
+        "type": "text",
+        "analyzer": "company_name",
+        "fields": {
+          "exact": {"type": "keyword", "normalizer": "exact_fold"},
+          "prefix": {"type": "text", "analyzer": "company_name_prefix", "search_analyzer": "company_name"}
+        }
+      },
+      "exact_keywords": {"type": "keyword", "normalizer": "exact_fold"},
+      "source_systems": {"type": "keyword"},
+      "lei_values": {"type": "keyword", "normalizer": "exact_fold"},
+      "registration_values": {"type": "keyword", "normalizer": "exact_fold"},
+      "domain_values": {"type": "keyword", "normalizer": "exact_fold"},
+      "identifiers": {
+        "type": "object",
+        "properties": {
+          "type": {"type": "keyword"},
+          "authority": {"type": "keyword"},
+          "jurisdiction": {"type": "keyword"},
+          "value": {"type": "keyword", "normalizer": "exact_fold"},
+          "check_status": {"type": "keyword"},
+          "verification_status": {"type": "keyword"},
+          "authoritative": {"type": "boolean"}
+        }
+      },
+      "domains": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "keyword",
+            "normalizer": "exact_fold",
+            "fields": {"search": {"type": "text", "analyzer": "domain_search"}}
+          },
+          "registrable_domain": {"type": "keyword", "normalizer": "exact_fold"},
+          "verification_status": {"type": "keyword"},
+          "group_domain": {"type": "boolean"},
+          "service_provider": {"type": "boolean"}
+        }
+      },
+      "addresses": {
+        "type": "object",
+        "properties": {
+          "type": {"type": "keyword"},
+          "normalized": {"type": "text", "analyzer": "company_name"},
+          "components": {"type": "flat_object"},
+          "country": {"type": "keyword"},
+          "city": {"type": "keyword", "normalizer": "exact_fold"},
+          "postal_code": {"type": "keyword", "normalizer": "exact_fold"},
+          "verification_status": {"type": "keyword"}
+        }
+      },
+      "countries": {"type": "keyword"},
+      "cities": {"type": "keyword", "normalizer": "exact_fold"},
+      "postal_codes": {"type": "keyword", "normalizer": "exact_fold"},
+      "address_search": {"type": "text", "analyzer": "company_name"},
+      "jurisdiction_code": {"type": "keyword"},
+      "legal_form": {"type": "keyword", "normalizer": "exact_fold"},
+      "status": {"type": "keyword", "normalizer": "exact_fold"},
+      "incorporated_on": {"type": "date"},
+      "dissolved_on": {"type": "date"},
+      "security_tags": {"type": "keyword"},
+      "residency_partition": {"type": "keyword"},
+      "relationship_counts": {
+        "type": "object",
+        "properties": {
+          "scope": {"type": "keyword"},
+          "direction": {"type": "keyword"},
+          "type": {"type": "keyword"},
+          "record_type": {"type": "keyword"},
+          "count": {"type": "long"}
+        }
+      },
+      "identity_confidence": {
+        "type": "object",
+        "properties": {
+          "assignment_count": {"type": "long"},
+          "bands": {"type": "flat_object"},
+          "probability_min": {"type": "float"},
+          "probability_max": {"type": "float"},
+          "probability_average": {"type": "float"}
+        }
+      },
+      "retired": {"type": "boolean"},
+      "merged_into_company_id": {"type": "keyword"},
+      "updated_at": {"type": "date"},
+      "indexed_at": {"type": "date"},
+      "content_hash": {"type": "keyword"}
+    }
+  }
+}

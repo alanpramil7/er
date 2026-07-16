@@ -1,0 +1,30 @@
+{
+  "version": "oracle-v1",
+  "records": [
+    {"record_id":"hard-negative-a","source_system":"registry","native_key":"HN-A","residency":"UK","payload":{"legal_name":"Global Trading Limited","jurisdiction_code":"GB","identifiers":[{"type":"registration_number","authority":"companies_house","jurisdiction":"GB","value":"00001001","verified":true}]}},
+    {"record_id":"hard-negative-b","source_system":"registry","native_key":"HN-B","residency":"UK","payload":{"legal_name":"Global Trading Ltd","jurisdiction_code":"GB","identifiers":[{"type":"registration_number","authority":"companies_house","jurisdiction":"GB","value":"00001002","verified":true}]}},
+    {"record_id":"multilingual-native","source_system":"kyc","native_key":"ML-A","residency":"EU","payload":{"legal_name":"АКМЕ Банк","jurisdiction_code":"RU"}},
+    {"record_id":"multilingual-latin","source_system":"payments","native_key":"ML-B","residency":"EU","payload":{"legal_name":"AKME Bank","jurisdiction_code":"RU"}},
+    {"record_id":"conflict-a","source_system":"registry","native_key":"CI-A","residency":"UK","payload":{"legal_name":"Conflict Holdings plc","jurisdiction_code":"GB","identifiers":[{"type":"registration_number","authority":"companies_house","jurisdiction":"GB","value":"00002001","verified":true}]}},
+    {"record_id":"conflict-b","source_system":"kyc","native_key":"CI-B","residency":"UK","payload":{"legal_name":"Conflict Holdings plc","jurisdiction_code":"GB","identifiers":[{"type":"registration_number","authority":"companies_house","jurisdiction":"GB","value":"00002002","verified":true}]}},
+    {"record_id":"shared-domain-a","source_system":"crm","native_key":"SD-A","residency":"UK","payload":{"legal_name":"Group Parent plc","domains":["group.example.com"]}},
+    {"record_id":"shared-domain-b","source_system":"crm","native_key":"SD-B","residency":"UK","payload":{"legal_name":"Group Services Ltd","domains":["group.example.com"]}},
+    {"record_id":"shared-address-a","source_system":"registry","native_key":"SA-A","residency":"UK","payload":{"legal_name":"Tenant One Ltd","addresses":[{"street":"1 Service House","city":"London","postal_code":"EC1 1AA","country":"GB"}]}},
+    {"record_id":"shared-address-b","source_system":"registry","native_key":"SA-B","residency":"UK","payload":{"legal_name":"Tenant Two Ltd","addresses":[{"street":"1 Service House","city":"London","postal_code":"EC1 1AA","country":"GB"}]}},
+    {"record_id":"parent","source_system":"registry","native_key":"PS-P","residency":"UK","payload":{"legal_name":"Acme Holdings plc"}},
+    {"record_id":"subsidiary","source_system":"registry","native_key":"PS-S","residency":"UK","payload":{"legal_name":"Acme Bank plc"}},
+    {"record_id":"sparse","source_system":"payments","native_key":"SP-1","residency":"UK","payload":{"legal_name":"Acme"}},
+    {"record_id":"cross-residency-a","source_system":"kyc","native_key":"CR-A","residency":"UK","payload":{"legal_name":"Residency Example Ltd","jurisdiction_code":"GB"}},
+    {"record_id":"cross-residency-b","source_system":"kyc","native_key":"CR-B","residency":"EU","payload":{"legal_name":"Residency Example Ltd","jurisdiction_code":"GB"}}
+  ],
+  "oracle_cases": [
+    {"case_id":"case-hard-negative","case_type":"hard_negative","record_ids":["hard-negative-a","hard-negative-b"],"expected":"different"},
+    {"case_id":"case-multilingual","case_type":"multilingual_transliteration","record_ids":["multilingual-native","multilingual-latin"],"expected":"candidate"},
+    {"case_id":"case-conflict","case_type":"conflicting_identifiers","record_ids":["conflict-a","conflict-b"],"expected":"different"},
+    {"case_id":"case-shared-domain","case_type":"shared_domain","record_ids":["shared-domain-a","shared-domain-b"],"expected":"different"},
+    {"case_id":"case-shared-address","case_type":"shared_address","record_ids":["shared-address-a","shared-address-b"],"expected":"different"},
+    {"case_id":"case-parent-subsidiary","case_type":"parent_subsidiary","record_ids":["parent","subsidiary"],"expected":"relationship"},
+    {"case_id":"case-sparse","case_type":"sparse_record","record_ids":["sparse"],"expected":"review"},
+    {"case_id":"case-cross-residency","case_type":"cross_residency","record_ids":["cross-residency-a","cross-residency-b"],"expected":"policy_scoped"}
+  ]
+}

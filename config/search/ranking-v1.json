@@ -1,0 +1,28 @@
+{
+  "version": "search-ranking-v1",
+  "max_results": 50,
+  "max_candidates": 100,
+  "candidate_multiplier": 5,
+  "weights": {
+    "engine_score": 3.0,
+    "matched_fields": {
+      "company_id": 100.0,
+      "lei": 90.0,
+      "registration": 80.0,
+      "domain": 70.0,
+      "preferred_name_exact": 24.0,
+      "preferred_name": 12.0,
+      "alias_exact": 10.0,
+      "alias": 8.0,
+      "phrase": 6.0,
+      "prefix": 5.0,
+      "transliteration": 4.0,
+      "native_name": 4.0,
+      "trigram": 1.0,
+      "address": 1.0,
+      "country": 0.5,
+      "status": 0.25,
+      "updated_at": 0.25
+    }
+  }
+}

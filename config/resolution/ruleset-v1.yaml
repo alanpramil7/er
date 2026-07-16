@@ -1,0 +1,7 @@
+version: ruleset-v1
+model_version: fellegi-sunter-weighted-v1
+normalization_version: normalization-v1
+max_cluster_size: 1000
+require_exact_anchor_for_auto_assign: true
+prohibit_parent_subsidiary_merge: true
+prohibit_conflicting_authoritative_identifiers: true

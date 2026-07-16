@@ -1,0 +1,8 @@
+version: synthetic-profiles-v1
+profiles:
+  tiny:
+    source_record_count: 50
+    seed_offset: 11
+  ci:
+    source_record_count: 150
+    seed_offset: 29

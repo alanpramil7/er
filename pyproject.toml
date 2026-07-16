@@ -1,0 +1,99 @@
+[project]
+name = "company-entity-resolver"
+version = "0.1.0"
+description = "Banking-grade company entity resolver and bounded Gmail-style search reference implementation"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "aiokafka>=0.12,<1",
+  "alembic>=1.16,<2",
+  "boto3>=1.39,<2",
+  "duckdb>=1.3,<2",
+  "fastapi>=0.116,<1",
+  "httpx>=0.28,<1",
+  "opensearch-py[async]>=3.0,<4",
+  "orjson>=3.10,<4",
+  "phonenumbers>=9.0,<10",
+  "prometheus-client>=0.22,<1",
+  "psycopg[binary,pool]>=3.2,<4",
+  "publicsuffix2>=2.20191221",
+  "pyarrow>=20,<21",
+  "pydantic>=2.11,<3",
+  "pydantic-settings>=2.10,<3",
+  "PyICU>=2.15,<3",
+  "PyJWT[crypto]>=2.10,<3",
+  "python-dateutil>=2.9,<3",
+  "python-multipart>=0.0.20,<1",
+  "PyYAML>=6.0,<7",
+  "rapidfuzz>=3.13,<4",
+  "SQLAlchemy>=2.0.41,<3",
+  "splink>=4.0,<5",
+  "structlog>=25.4,<26",
+  "uvicorn[standard]>=0.35,<1",
+]
+
+[project.scripts]
+company-resolver-api = "company_resolver.entrypoints.api:main"
+company-resolver-worker = "company_resolver.entrypoints.worker:main"
+company-resolver-projector = "company_resolver.entrypoints.projector:main"
+company-resolver-batch = "company_resolver.entrypoints.batch:main"
+company-resolver-cli = "company_resolver.entrypoints.cli:main"
+
+[dependency-groups]
+dev = [
+  "basedpyright>=1.31,<2",
+  "hypothesis>=6.136,<7",
+  "mypy>=1.17,<2",
+  "pip-audit>=2.9,<3",
+  "pytest>=8.4,<9",
+  "pytest-asyncio>=1.1,<2",
+  "pytest-cov>=6.2,<7",
+  "pytest-timeout>=2.4,<3",
+  "ruff>=0.12,<1",
+  "testcontainers[kafka,minio,opensearch,postgres]>=4.10,<5",
+]
+spark = [
+  "pyspark>=3.5,<4",
+]
+reporting = [
+  "jinja2>=3.1,<4",
+  "pandas>=2.3,<3",
+  "plotly>=6.2,<7",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/company_resolver", "tools"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+  "integration: requires local infrastructure",
+  "contract: validates an adapter contract",
+  "security: security and authorization behavior",
+  "performance: latency or throughput regression",
+  "e2e: end-to-end system behavior",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "S", "RUF"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106", "RUF001"]
+
+[tool.basedpyright]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+include = ["src", "tests"]
+exclude = ["tests/e2e", "tests/performance"]

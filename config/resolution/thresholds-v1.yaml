@@ -1,0 +1,6 @@
+version: thresholds-v1
+auto_assign_probability: 0.995
+review_probability: 0.70
+reject_probability: 0.05
+new_entity_max_probability: 0.20
+reject_on_hard_contradiction: true

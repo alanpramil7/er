@@ -1,0 +1,35 @@
+version: legal-forms-v1
+jurisdictions:
+  GB:
+    - limited
+    - ltd
+    - public limited company
+    - plc
+    - llp
+  DE:
+    - gmbh
+    - ag
+    - kg
+    - gbr
+  FR:
+    - sa
+    - sas
+    - sarl
+  US:
+    - inc
+    - incorporated
+    - corporation
+    - corp
+    - llc
+    - lp
+  RU:
+    - ooo
+    - ao
+  DEFAULT:
+    - ltd
+    - limited
+    - inc
+    - corporation
+    - corp
+    - llc
+    - plc

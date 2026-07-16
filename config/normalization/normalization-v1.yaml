@@ -1,0 +1,13 @@
+version: normalization-v1
+unicode_form: NFKC
+transliteration:
+  method: Any-Latin; Latin-ASCII
+  version: icu-any-latin-v1
+default_phone_region: GB
+generic_email_domains:
+  - gmail.com
+  - outlook.com
+  - yahoo.com
+shared_service_domains:
+  - example-accountants.test
+  - corporate-services.test

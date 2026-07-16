@@ -1,0 +1,46 @@
+version: local-policy-v1
+roles:
+  search_analyst:
+    operations: [search, profile, relationships]
+    purposes: [CUSTOMER_SERVICE, KYC_REVIEW]
+    search_fields: [name, alias, reg, lei, domain, country, address, status]
+    related_record_types: [account, document]
+    max_results: 20
+    max_relationship_page_size: 25
+  aml_investigator:
+    operations: [search, profile, relationships]
+    purposes: [AML_INVESTIGATION]
+    search_fields: [name, alias, reg, lei, domain, country, address, status, source, related_type, updated_after]
+    related_record_types: [account, case, document, counterparty]
+    max_results: 50
+    max_relationship_page_size: 100
+  data_steward:
+    operations: [search, profile, relationships, steward_review, steward_request]
+    purposes: [DATA_STEWARDSHIP]
+    search_fields: [name, alias, reg, lei, domain, country, address, status, source, related_type, updated_after]
+    related_record_types: [account, case, document, counterparty]
+    max_results: 50
+    max_relationship_page_size: 100
+    dual_control_operations: [steward_request]
+  steward_approver:
+    operations: [search, profile, steward_approve]
+    purposes: [DATA_STEWARDSHIP]
+    search_fields: [name, alias, reg, lei, domain, country, address, status, source]
+    related_record_types: []
+    max_results: 50
+    max_relationship_page_size: 25
+    dual_control_operations: [steward_approve]
+  auditor:
+    operations: [audit_read]
+    purposes: [AUDIT]
+    search_fields: []
+    related_record_types: []
+    max_results: 100
+    max_relationship_page_size: 100
+  operator:
+    operations: [operate]
+    purposes: [OPERATIONS]
+    search_fields: []
+    related_record_types: []
+    max_results: 0
+    max_relationship_page_size: 0

@@ -1,0 +1,17 @@
+version: features-v1
+prior_log_odds: -6.0
+weights:
+  authoritative_identifier_exact: 14.0
+  authoritative_identifier_conflict: -20.0
+  name_exact: 6.0
+  name_high_similarity: 3.5
+  name_medium_similarity: 1.5
+  verified_domain_exact: 4.0
+  address_exact: 2.0
+  phone_exact: 2.0
+  jurisdiction_agreement: 1.0
+  jurisdiction_conflict: -4.0
+  cannot_link: -100.0
+  relationship_prohibition: -50.0
+  pin_match: 100.0
+  cluster_size_limit: -20.0

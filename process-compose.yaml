@@ -1,0 +1,29 @@
+version: "0.5"
+
+processes:
+  api:
+    command: APP_ENV=test uv run company-resolver-api
+    availability:
+      restart: on_failure
+    readiness_probe:
+      http_get:
+        host: 127.0.0.1
+        port: 8000
+        path: /internal/health/ready
+      initial_delay_seconds: 2
+      period_seconds: 2
+
+  worker:
+    command: uv run company-resolver-worker
+    availability:
+      restart: on_failure
+
+  projector:
+    command: uv run company-resolver-projector
+    availability:
+      restart: on_failure
+
+  web:
+    command: pnpm --dir web dev --host 127.0.0.1
+    availability:
+      restart: on_failure

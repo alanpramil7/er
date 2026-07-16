@@ -1,0 +1,12 @@
+version: blocking-v1
+per_block_limit: 25
+max_candidates: 100
+passes:
+  - exact_identifier
+  - exact_domain
+  - normalized_name_prefix_country
+  - token_sorted_name_jurisdiction
+  - trigram_name_country
+  - transliteration_country
+  - name_postal_prefix
+  - name_city

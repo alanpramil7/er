@@ -1,0 +1,10 @@
+version: identifiers-v1
+identifier_types:
+  registration_number:
+    pattern: '^[A-Z0-9]{4,32}$'
+  lei:
+    pattern: '^[A-Z0-9]{20}$'
+  vat:
+    pattern: '^[A-Z0-9]{4,32}$'
+  bank_golden_key:
+    pattern: '^[A-Z0-9]{3,64}$'
