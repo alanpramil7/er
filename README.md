@@ -4,9 +4,19 @@ A locally runnable, production-shaped reference implementation of the banking-gr
 
 The system treats one canonical company as one legal entity. PostgreSQL owns canonical identity and decisions; OpenSearch is a rebuildable search projection; Kafka carries durable changes; S3-compatible storage preserves raw evidence; Splink supports offline probabilistic evaluation; and the online path remains bounded.
 
+## Setup guides
+
+- [Docker and Docker Compose setup](docs/runbooks/docker-local-stack.md)
+- [Windows 11, WSL2, Docker Desktop, and Nix setup](docs/runbooks/windows-setup.md)
+- [Local benchmark runbook](docs/runbooks/local-benchmark.md)
+
+Prerequisites are Docker Engine with Compose v2, Nix with flakes, at least 4 CPU cores, 8 GiB available memory, and sufficient free disk for OpenSearch. Windows users should run the project inside WSL2 with Docker Desktop WSL integration.
+
 ## Local quick start
 
 ```bash
+git clone git@github.com:alanpramil7/er.git
+cd er
 nix develop
 just bootstrap
 just infra-up
