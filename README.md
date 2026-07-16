@@ -7,10 +7,11 @@ The system treats one canonical company as one legal entity. PostgreSQL owns can
 ## Setup guides
 
 - [Docker and Docker Compose setup](docs/runbooks/docker-local-stack.md)
-- [Windows 11, WSL2, Docker Desktop, and Nix setup](docs/runbooks/windows-setup.md)
+- [Windows 11 + WSL2 + Docker Desktop with Nix (recommended)](docs/runbooks/windows-setup.md)
+- [Windows 11 + WSL2 + Docker Desktop without Nix](docs/runbooks/windows-without-nix.md)
 - [Local benchmark runbook](docs/runbooks/local-benchmark.md)
 
-Prerequisites are Docker Engine with Compose v2, Nix with flakes, at least 4 CPU cores, 8 GiB available memory, and sufficient free disk for OpenSearch. Windows users should run the project inside WSL2 with Docker Desktop WSL integration.
+Docker Engine with Compose v2, at least 4 CPU cores, 8 GiB available memory, and sufficient free disk for OpenSearch are required. Nix is the recommended reproducible toolchain, but a documented manual Windows/WSL2 setup is also available.
 
 ## Local quick start
 
